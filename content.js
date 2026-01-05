@@ -5,6 +5,29 @@ let debounceTimer = null;
 let conversationId = null;
 let messages = [];
 let persistentHighlights = [];
+let blockedCache = null;
+
+// Check if current domain is blocked
+async function checkIfBlocked() {
+  try {
+    // Get blocked list from storage
+    const response = await chrome.runtime.sendMessage({ action: 'getBlockedList' });
+    if (!response.success) return false;
+
+    const { blockedDomains = [] } = response;
+    const currentDomain = window.location.hostname.replace(/^www\./, '');
+
+    // Check domain match
+    if (blockedDomains.includes(currentDomain)) {
+      return true;
+    }
+
+    return false;
+  } catch (error) {
+    console.error('Error checking blocked status:', error);
+    return false;
+  }
+}
 
 // Initialize content script
 function init() {
@@ -29,7 +52,7 @@ function attachSelectionListener() {
 }
 
 // Handle text selection
-function handleTextSelection(event) {
+async function handleTextSelection(event) {
   const selection = window.getSelection();
   const selectedText = selection.toString().trim();
 
@@ -39,6 +62,13 @@ function handleTextSelection(event) {
   }
 
   if (selectedText.length > 0) {
+    // Check if current URL/domain is blocked
+    const isBlocked = await checkIfBlocked();
+    if (isBlocked) {
+      console.log('🚫 GoDeep blocked on this page');
+      return;
+    }
+
     const range = selection.getRangeAt(0);
     const rect = range.getBoundingClientRect();
 
@@ -134,6 +164,7 @@ function createChatPopupHTML(selectedText) {
       <div class="popup-header">
         <div class="selected-text">${escapeHtml(truncatedText)}</div>
         <div class="header-actions">
+          <button id="blockBtn" class="icon-btn" title="Block GoDeep on this site">🚫</button>
           <button id="positionBtn" class="icon-btn" title="Move to right side">📌</button>
           <button id="saveBtn" class="icon-btn" title="Save note">💾</button>
           <button id="closeBtn" class="icon-btn" title="Close">×</button>
@@ -417,6 +448,7 @@ function initializeChatPopup(shadow, selectedText, context, existingConversation
   const chatInput = shadow.getElementById('chatInput');
   const sendBtn = shadow.getElementById('sendBtn');
   const saveBtn = shadow.getElementById('saveBtn');
+  const blockBtn = shadow.getElementById('blockBtn');
   const positionBtn = shadow.getElementById('positionBtn');
   const closeBtn = shadow.getElementById('closeBtn');
   const messagesContainer = shadow.getElementById('messagesContainer');
@@ -605,6 +637,10 @@ function initializeChatPopup(shadow, selectedText, context, existingConversation
     }
   });
 
+  blockBtn.addEventListener('click', async () => {
+    await showBlockOptions();
+  });
+
   positionBtn.addEventListener('click', () => {
     togglePopupPosition();
   });
@@ -612,6 +648,30 @@ function initializeChatPopup(shadow, selectedText, context, existingConversation
   closeBtn.addEventListener('click', () => {
     closeChatPopup();
   });
+
+  // Show block options menu
+  async function showBlockOptions() {
+    const domain = window.location.hostname.replace(/^www\./, '');
+
+    const confirmed = confirm(
+      `Block GoDeep on ${domain}?\n\n` +
+      `GoDeep won't appear when you select text on any page from this domain.\n\n` +
+      `You can unblock later in Settings.`
+    );
+
+    if (confirmed) {
+      // Block entire domain
+      const response = await chrome.runtime.sendMessage({
+        action: 'blockDomain',
+        domain
+      });
+
+      if (response.success) {
+        showNotification(`✓ GoDeep blocked on ${domain}`);
+        closeChatPopup();
+      }
+    }
+  }
 
   // Toggle popup position between contextual and right-docked
   function togglePopupPosition() {

@@ -37,6 +37,29 @@
   </div>
 
   <div class="section">
+    <h2>Blocked Domains</h2>
+    <div class="option">
+      <div class="option-content">
+        <div class="option-title">Block GoDeep on Entire Domains</div>
+        <div class="option-description">
+          GoDeep won't appear when you select text on these domains. Use the 🚫 button in the chat popup or add manually below.
+        </div>
+        <div class="add-blocked-container">
+          <input
+            type="text"
+            id="newDomain"
+            placeholder="example.com"
+            class="add-blocked-input"
+          >
+          <button class="btn secondary" id="addDomainBtn">Add Domain</button>
+        </div>
+        <div id="blockedDomainsList" class="blocked-list"></div>
+        <div id="blockedDomainsEmpty" class="empty-message">No blocked domains</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
     <h2>Chat Widget Preferences</h2>
     <div class="option">
       <input type="checkbox" id="rememberPosition">

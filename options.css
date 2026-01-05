@@ -160,3 +160,76 @@ body {
   text-align: right;
   padding: 20px;
 }
+
+.blocked-list {
+  margin-top: 12px;
+}
+
+.blocked-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.blocked-item-text {
+  flex: 1;
+  color: #2d3748;
+  word-break: break-all;
+  margin-right: 12px;
+}
+
+.unblock-btn {
+  background: #f56565;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.unblock-btn:hover {
+  background: #e53e3e;
+}
+
+.empty-message {
+  color: #a0aec0;
+  font-size: 13px;
+  font-style: italic;
+  padding: 12px;
+  text-align: center;
+  display: none;
+}
+
+.empty-message.show {
+  display: block;
+}
+
+.add-blocked-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.add-blocked-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+.add-blocked-input:focus {
+  outline: none;
+  border-color: #4299e1;
+}

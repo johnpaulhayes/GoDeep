@@ -225,6 +225,76 @@ async function deleteConversation(conversationId) {
   }
 }
 
+// Get blocked domains and URLs
+async function getBlockedList() {
+  try {
+    const result = await chrome.storage.sync.get({
+      blockedDomains: [],
+      blockedUrls: []
+    });
+    return result;
+  } catch (error) {
+    console.error('Error getting blocked list:', error);
+    return { blockedDomains: [], blockedUrls: [] };
+  }
+}
+
+// Add domain to blocked list
+async function blockDomain(domain) {
+  try {
+    const { blockedDomains = [] } = await chrome.storage.sync.get('blockedDomains');
+    if (!blockedDomains.includes(domain)) {
+      blockedDomains.push(domain);
+      await chrome.storage.sync.set({ blockedDomains });
+    }
+    return { success: true };
+  } catch (error) {
+    console.error('Error blocking domain:', error);
+    return { success: false, error: error.message };
+  }
+}
+
+// Add URL to blocked list
+async function blockUrl(url) {
+  try {
+    const { blockedUrls = [] } = await chrome.storage.sync.get('blockedUrls');
+    if (!blockedUrls.includes(url)) {
+      blockedUrls.push(url);
+      await chrome.storage.sync.set({ blockedUrls });
+    }
+    return { success: true };
+  } catch (error) {
+    console.error('Error blocking URL:', error);
+    return { success: false, error: error.message };
+  }
+}
+
+// Remove domain from blocked list
+async function unblockDomain(domain) {
+  try {
+    const { blockedDomains = [] } = await chrome.storage.sync.get('blockedDomains');
+    const updated = blockedDomains.filter(d => d !== domain);
+    await chrome.storage.sync.set({ blockedDomains: updated });
+    return { success: true };
+  } catch (error) {
+    console.error('Error unblocking domain:', error);
+    return { success: false, error: error.message };
+  }
+}
+
+// Remove URL from blocked list
+async function unblockUrl(url) {
+  try {
+    const { blockedUrls = [] } = await chrome.storage.sync.get('blockedUrls');
+    const updated = blockedUrls.filter(u => u !== url);
+    await chrome.storage.sync.set({ blockedUrls: updated });
+    return { success: true };
+  } catch (error) {
+    console.error('Error unblocking URL:', error);
+    return { success: false, error: error.message };
+  }
+}
+
 // Message listener
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   (async () => {
@@ -285,6 +355,31 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         case 'testApiKey':
           const testResult = await testApiKey();
           sendResponse(testResult);
+          break;
+
+        case 'getBlockedList':
+          const blockedList = await getBlockedList();
+          sendResponse({ success: true, ...blockedList });
+          break;
+
+        case 'blockDomain':
+          const blockDomainResult = await blockDomain(request.domain);
+          sendResponse(blockDomainResult);
+          break;
+
+        case 'blockUrl':
+          const blockUrlResult = await blockUrl(request.url);
+          sendResponse(blockUrlResult);
+          break;
+
+        case 'unblockDomain':
+          const unblockDomainResult = await unblockDomain(request.domain);
+          sendResponse(unblockDomainResult);
+          break;
+
+        case 'unblockUrl':
+          const unblockUrlResult = await unblockUrl(request.url);
+          sendResponse(unblockUrlResult);
           break;
 
         default:

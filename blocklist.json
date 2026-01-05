@@ -1,0 +1,6 @@
+{
+  "blockedDomains": [
+
+  ],
+  "_comment": "Optional: Add domains (without protocol) to this file for default blocked sites. Examples: 'facebook.com', 'reddit.com'. You can also manage blocked domains via the Settings page UI."
+}

@@ -5,6 +5,10 @@ const testApiBtn = document.getElementById('testApiBtn');
 const toggleApiKeyBtn = document.getElementById('toggleApiKeyBtn');
 const saveBtn = document.getElementById('saveBtn');
 const status = document.getElementById('status');
+const blockedDomainsList = document.getElementById('blockedDomainsList');
+const blockedDomainsEmpty = document.getElementById('blockedDomainsEmpty');
+const newDomainInput = document.getElementById('newDomain');
+const addDomainBtn = document.getElementById('addDomainBtn');
 
 // Show status message
 function showStatus(message, isError = false) {
@@ -22,13 +26,60 @@ async function loadSettings() {
   try {
     const result = await chrome.storage.sync.get({
       anthropic_api_key: '',
-      rememberPosition: true
+      rememberPosition: true,
+      blockedDomains: []
     });
 
     apiKeyInput.value = result.anthropic_api_key;
     rememberPosition.checked = result.rememberPosition;
+
+    // Load blocked domains
+    renderBlockedDomains(result.blockedDomains);
   } catch (error) {
     showStatus('Failed to load settings: ' + error.message, true);
+  }
+}
+
+// Render blocked domains list
+function renderBlockedDomains(domains) {
+  if (domains.length === 0) {
+    blockedDomainsList.innerHTML = '';
+    blockedDomainsEmpty.classList.add('show');
+    return;
+  }
+
+  blockedDomainsEmpty.classList.remove('show');
+  blockedDomainsList.innerHTML = domains.map(domain => `
+    <div class="blocked-item">
+      <div class="blocked-item-text">${domain}</div>
+      <button class="unblock-btn" data-domain="${domain}">Unblock</button>
+    </div>
+  `).join('');
+
+  // Attach unblock listeners
+  blockedDomainsList.querySelectorAll('.unblock-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const domain = btn.getAttribute('data-domain');
+      await unblockDomain(domain);
+    });
+  });
+}
+
+// Unblock domain
+async function unblockDomain(domain) {
+  try {
+    const response = await chrome.runtime.sendMessage({
+      action: 'unblockDomain',
+      domain
+    });
+
+    if (response.success) {
+      showStatus(`✓ Unblocked ${domain}`);
+      // Reload settings to update UI
+      await loadSettings();
+    }
+  } catch (error) {
+    showStatus('Failed to unblock domain: ' + error.message, true);
   }
 }
 
@@ -115,15 +166,61 @@ function toggleApiKeyVisibility() {
   }
 }
 
+// Add domain to blocked list
+async function addDomain() {
+  const domain = newDomainInput.value.trim().toLowerCase();
+
+  if (!domain) {
+    showStatus('Enter a domain name', true);
+    return;
+  }
+
+  // Clean up domain (remove protocol, www, trailing slash)
+  const cleanDomain = domain
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/\/$/, '');
+
+  if (!cleanDomain) {
+    showStatus('Invalid domain name', true);
+    return;
+  }
+
+  try {
+    const response = await chrome.runtime.sendMessage({
+      action: 'blockDomain',
+      domain: cleanDomain
+    });
+
+    if (response.success) {
+      showStatus(`✓ Blocked ${cleanDomain}`);
+      newDomainInput.value = '';
+      await loadSettings();
+    } else {
+      showStatus('Failed to add domain', true);
+    }
+  } catch (error) {
+    showStatus('Error: ' + error.message, true);
+  }
+}
+
 // Event listeners
 saveBtn.addEventListener('click', saveSettings);
 testApiBtn.addEventListener('click', testApiKey);
 toggleApiKeyBtn.addEventListener('click', toggleApiKeyVisibility);
+addDomainBtn.addEventListener('click', addDomain);
 
 // Allow Enter key in API key input to trigger save
 apiKeyInput.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') {
     saveSettings();
+  }
+});
+
+// Allow Enter key in domain input to add domain
+newDomainInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    addDomain();
   }
 });
 
