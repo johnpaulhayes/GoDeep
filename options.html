@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Claude Text Highlighter - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="header">
+    <h1>GoDeep</h1>
+    <p>Configure your extension settings</p>
+  </div>
+
+  <div id="status" class="status" style="display: none;"></div>
+
+  <div class="section">
+    <h2>Anthropic API Key</h2>
+    <div class="option">
+      <div class="option-content">
+        <div class="option-title">Your API Key</div>
+        <div class="option-description">
+          Enter your Anthropic API key. Get one at
+          <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>
+        </div>
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="sk-ant-api..."
+          class="api-key-input"
+        >
+        <div class="button-group">
+          <button class="btn secondary" id="testApiBtn">Test Connection</button>
+          <button class="btn secondary" id="toggleApiKeyBtn">Show</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Chat Widget Preferences</h2>
+    <div class="option">
+      <input type="checkbox" id="rememberPosition">
+      <div class="option-content">
+        <div class="option-title">Remember widget position</div>
+        <div class="option-description">
+          Save the chat widget's position when you move it
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="saveBtn">Save Settings</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

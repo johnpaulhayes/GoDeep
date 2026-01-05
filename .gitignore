@@ -1,0 +1,25 @@
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Development
+node_modules/
+.env
+.env.local
+
+# Chrome extension packaging
+*.pem
+*.crx
+*.zip
+
+# Backup files
+*~
+*.bak

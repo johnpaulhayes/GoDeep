@@ -1,0 +1,59 @@
+/* This file is intentionally minimal - all styles are in Shadow DOM */
+/* The chat popup uses Shadow DOM for complete style isolation */
+
+/* Persistent highlights for saved notes and conversations */
+.claude-highlight {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  padding: 2px 0;
+}
+
+.claude-highlight-note {
+  background-color: rgba(16, 185, 129, 0.2);
+  border-bottom: 2px solid rgba(16, 185, 129, 0.6);
+}
+
+.claude-highlight-note:hover {
+  background-color: rgba(16, 185, 129, 0.35);
+  border-bottom-color: rgba(16, 185, 129, 0.9);
+}
+
+.claude-highlight-conversation {
+  background-color: rgba(102, 126, 234, 0.2);
+  border-bottom: 2px solid rgba(102, 126, 234, 0.6);
+}
+
+.claude-highlight-conversation:hover {
+  background-color: rgba(102, 126, 234, 0.35);
+  border-bottom-color: rgba(102, 126, 234, 0.9);
+}
+
+/* Keep text highlighted when popup is open */
+::selection {
+  background: rgba(102, 126, 234, 0.3);
+  color: inherit;
+}
+
+/* Notification animations (outside Shadow DOM) */
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}

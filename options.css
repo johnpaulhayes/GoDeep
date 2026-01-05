@@ -1,0 +1,162 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f5f7fa;
+  color: #2d3748;
+  line-height: 1.6;
+}
+
+.header {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #1a202c;
+}
+
+.header p {
+  margin: 8px 0 0 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.status {
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.section {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #1a202c;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.option input[type="checkbox"] {
+  margin-top: 4px;
+  margin-right: 12px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: #2d3748;
+}
+
+.option-description {
+  font-size: 13px;
+  color: #718096;
+  margin-bottom: 12px;
+}
+
+.option-description a {
+  color: #4299e1;
+  text-decoration: none;
+}
+
+.option-description a:hover {
+  text-decoration: underline;
+}
+
+.api-key-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  transition: border-color 0.2s;
+  margin-bottom: 12px;
+}
+
+.api-key-input:focus {
+  outline: none;
+  border-color: #4299e1;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: #4299e1;
+  color: white;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #3182ce;
+}
+
+.btn.secondary {
+  background: #edf2f7;
+  color: #2d3748;
+}
+
+.btn.secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.actions {
+  text-align: right;
+  padding: 20px;
+}
